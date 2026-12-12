@@ -1,0 +1,284 @@
+ /* 1. Theme colours and page defaults */
+
+:root {
+    --background: #0b1120;
+    --card: #111c32;
+    --primary: #3b82f6;
+    --text: #f1f5f9;
+    --secondary-text: #94a3b8;
+    --border: #263550;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* 2. Header and navigation */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+header h2 {
+    color: var(--primary);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: var(--secondary-text);
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* 3. Dashboard layout */
+
+main {
+    width: 84%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+main h1 {
+    margin-bottom: 8px;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+main > p {
+    margin-bottom: 30px;
+    color: var(--secondary-text);
+    font-size: 16px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.card,
+.recent-checks {
+    padding: 28px;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.card > h2,
+.recent-checks > h2 {
+    margin-bottom: 24px;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+/* 4. Transaction form */
+
+#transactionForm {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+input[type="number"] {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 13px 16px;
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="number"]:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+input::placeholder {
+    color: var(--secondary-text);
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.checkbox-group label {
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* 5. Analyse Transaction button */
+
+#analyseBtn {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 18px;
+    background-color: var(--primary);
+    color: var(--background);
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#analyseBtn:hover {
+    background-color: #60a5fa;
+}
+
+#analyseBtn:active {
+    background-color: var(--primary);
+}
+
+#analyseBtn:focus-visible,
+nav a:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+
+#analyseBtn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* 6. Risk assessment and recent transactions */
+
+#result {
+    display: grid;
+    gap: 12px;
+    padding: 20px;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+#status,
+#historyList {
+    color: var(--secondary-text);
+}
+
+#probability {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+#riskLevel {
+    font-weight: 700;
+}
+
+#riskLevel[data-risk="LOW"] {
+    color: var(--success);
+}
+
+#riskLevel[data-risk="MODERATE"] {
+    color: var(--warning);
+}
+
+#riskLevel[data-risk="HIGH"] {
+    color: var(--danger);
+}
+
+#recommendation {
+    color: var(--text);
+}
+
+#probability:empty,
+#riskLevel:empty,
+#recommendation:empty {
+    display: none;
+}
+
+#historyList p + p {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+/* 7. Mobile layout */
+
+@media (max-width: 760px) {
+    main {
+        width: 92%;
+        margin: 24px auto;
+    }
+
+    header {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px 4%;
+    }
+
+    nav {
+        gap: 16px;
+    }
+
+    main h1 {
+        font-size: 26px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .card,
+    .recent-checks {
+        padding: 18px;
+    }
+}
